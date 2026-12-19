@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12:00 AM — Anime Mystery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b14;color:#f5f3ff;font-family:system-ui,Arial;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px}
+h2{font-size:18px;margin:4px}.stage{width:min(92vw,420px);aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid #38344d;border-radius:18px;background:linear-gradient(#090f24 0%,#151b35 48%,#090b15 100%);box-shadow:0 12px 45px #0009}
+.moon{position:absolute;width:72px;height:72px;border-radius:50%;background:#d7d9ec;right:16%;top:12%;box-shadow:0 0 35px #cbd4ff88}
+.city{position:absolute;bottom:18%;width:100%;height:35%;background:linear-gradient(90deg,#080b16 0 9%,transparent 9% 13%,#0b1020 13% 28%,transparent 28% 34%,#080c18 34% 58%,transparent 58% 64%,#0a0e1c 64% 83%,transparent 83%);clip-path:polygon(0 24%,9% 24%,9% 0,22% 0,22% 34%,35% 34%,35% 10%,51% 10%,51% 28%,66% 28%,66% 0,83% 0,83% 38%,100% 38%,100% 100%,0 100%)}
+.window{position:absolute;bottom:27%;left:12%;width:6px;height:10px;background:#f3dca0;box-shadow:90px -23px #e9ce85,180px 4px #f3dca0,270px -33px #f3dca0}
+.street{position:absolute;bottom:0;width:100%;height:34%;background:linear-gradient(170deg,#111a2b,#05070e);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.glow{position:absolute;bottom:0;left:33%;width:34%;height:35%;background:linear-gradient(#6c78a022,#c5b5ff22,transparent);filter:blur(12px)}
+.person{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);width:105px;height:190px;animation:sway 3s ease-in-out infinite}
+.hair{position:absolute;top:0;left:13px;width:80px;height:70px;background:#10101a;border-radius:48% 48% 30% 30%;z-index:3;clip-path:polygon(0 0,100% 0,95% 70%,80% 55%,68% 100%,50% 63%,30% 100%,18% 60%,5% 78%)}
+.head{position:absolute;top:25px;left:25px;width:58px;height:68px;border-radius:45% 45% 48% 48%;background:#d6a58e}
+.fringe{position:absolute;top:18px;left:20px;width:68px;height:40px;background:#11111d;border-radius:50% 50% 20% 20%;z-index:4;clip-path:polygon(0 0,100% 0,90% 80%,70% 48%,58% 100%,40% 52%,22% 90%,10% 60%)}
+.eye{position:absolute;top:56px;width:9px;height:4px;background:#211c28;border-radius:50%;z-index:5}.eye.a{left:37px}.eye.b{left:62px}
+.body{position:absolute;top:83px;left:9px;width:88px;height:110px;background:linear-gradient(90deg,#171827,#25283b,#111522);border-radius:25px 25px 8px 8px}
+.phone{position:absolute;z-index:7;right:8%;bottom:31%;width:88px;height:145px;border:4px solid #62657c;border-radius:15px;background:#101421;box-shadow:0 0 22px #a9b4ff66;transform:rotate(8deg);animation:phone 2s ease-in-out infinite}
+.screen{position:absolute;inset:8px 5px;background:linear-gradient(#222b45,#101522);border-radius:8px;padding:12px 5px;text-align:center;font-size:10px;color:#fff}
+.bubble{background:#4a4d70;padding:7px 5px;border-radius:8px;margin-top:9px;font-size:9px}
+.rain{position:absolute;inset:-20%;opacity:.55;background-image:repeating-linear-gradient(105deg,transparent 0 17px,#a8c5ff66 18px,#a8c5ff66 19px,transparent 20px 35px);background-size:100% 100%;animation:rain .35s linear infinite}
+.caption{position:absolute;left:6%;right:6%;top:7%;text-align:center;text-shadow:0 2px 8px #000;font-weight:750;font-size:clamp(17px,4.5vw,23px);line-height:1.3;z-index:10;animation:fade .6s}
+.sub{position:absolute;left:8%;right:8%;bottom:5%;text-align:center;font-size:15px;font-weight:650;text-shadow:0 2px 8px #000;z-index:10;min-height:45px}
+.vignette{position:absolute;inset:0;box-shadow:inset 0 0 85px #000b;pointer-events:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:999px;padding:11px 17px;background:#c4a8ff;color:#171222;font-weight:700}
+button.secondary{background:#28243a;color:#eee}
+.note{max-width:420px;color:#aaa5bd;font-size:12px;text-align:center}
+@keyframes rain{to{background-position:0 35px}}@keyframes sway{50%{transform:translateX(-50%) translateY(-3px)}}@keyframes phone{50%{transform:rotate(5deg) translateY(-4px)}}@keyframes fade{from{opacity:0}to{opacity:1}}
+</style></head>
+<body>
+<h2>🌙 12:00 AM — Anime Mystery</h2>
+<div class="stage" id="stage">
+ <div class="moon"></div><div class="city"></div><div class="window"></div><div class="street"></div><div class="glow"></div>
+ <div class="person"><div class="hair"></div><div class="head"></div><div class="fringe"></div><div class="eye a"></div><div class="eye b"></div><div class="body"></div></div>
+ <div class="phone"><div class="screen">12:00 AM<div class="bubble" id="msg">Don't turn around.</div></div></div>
+ <div class="rain"></div><div class="caption" id="title">उस रात 12 बजे…</div><div class="sub" id="sub">मेरे फोन पर एक मैसेज आया।</div><div class="vignette"></div>
+</div>
+<div class="controls"><button id="play">▶ Play animation</button><button class="secondary" id="restart">↻ Restart</button><button class="secondary" id="full">⛶ Full screen</button></div>
+<div class="note">Animation preview • इसे browser में खोलें। MP4 बनाने के लिए screen recording इस्तेमाल कर सकते हैं।</div>
+<script>
+const scenes=[
+["उस रात 12 बजे…","मेरे फोन पर एक मैसेज आया।","Unknown number"],
+["मैसेज में लिखा था…","“पीछे मत देखना।”","Don't turn around."],
+["मैंने सोचा कोई मज़ाक है…","तभी दूसरा मैसेज आया।","I can see you."],
+["मेरे हाथ काँपने लगे…","क्योंकि भेजने वाला नंबर…","Unknown"],
+["मेरा अपना नंबर था।","और तभी…",""],
+["फोन पर आखिरी मैसेज चमका…","“अब ऊपर देखो।”","LOOK UP."],
+["मैंने स्क्रीन बंद कर दी…","लेकिन मैसेज फिर भी आया।","I'm inside."]
+];
+let i=0,timer=null;
+const title=document.getElementById('title'),sub=document.getElementById('sub'),msg=document.getElementById('msg'),play=document.getElementById('play');
+function show(){title.textContent=scenes[i][0];sub.textContent=scenes[i][1];msg.textContent=scenes[i][2]||"…"}
+function stop(){if(timer)clearInterval(timer);timer=null;play.textContent="▶ Play animation"}
+function start(){stop();if(i>=scenes.length)i=0;show();play.textContent="Ⅱ Pause";timer=setInterval(()=>{i++;if(i>=scenes.length){stop();i=scenes.length-1;return}show()},4200)}
+play.onclick=()=>timer?stop():start();
+document.getElementById('restart').onclick=()=>{stop();i=0;show();start()};
+document.getElementById('full').onclick=()=>{const el=document.getElementById('stage');if(el.requestFullscreen)el.requestFullscreen()};
+show();
+</script>
+</body></html>
