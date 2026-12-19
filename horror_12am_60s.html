@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#020306;--white:#f3f1f6;--red:#9d1522;--gold:#d7c7a0}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Georgia,"Noto Serif Devanagari",serif}
-#film{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#020306;isolation:isolate}
+#film{position:relative;width:100vw;height:100vh;height:100dvh;aspect-ratio:9/16;overflow:hidden;background:#020306;isolation:isolate;margin:0 auto} @media(min-aspect-ratio:9/16){#film{width:min(100vw,56.25dvh);height:100dvh}}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#18202a 0,#080c12 48%,#010204 100%)}
 .scene.active{opacity:1;visibility:visible}
 .room{position:absolute;inset:0;background:linear-gradient(180deg,#080c14 0 8%,transparent 45%),linear-gradient(90deg,#05070b 0 8%,transparent 35% 72%,#030407 100%)}
@@ -33,20 +33,20 @@
 .fog{position:absolute;z-index:6;left:-20%;right:-20%;bottom:4%;height:28%;opacity:.17;background:radial-gradient(ellipse,#aeb7c333 0,transparent 65%);filter:blur(25px);animation:fog 12s ease-in-out infinite alternate}
 .vignette{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,#000b 100%)}
 .grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
-.subtitle{position:absolute;z-index:12;bottom:7%;left:6%;right:6%;min-height:2.4em;text-align:center;font-family:system-ui,"Noto Sans Devanagari",sans-serif;font-weight:800;font-size:clamp(23px,3.1vw,54px);line-height:1.35;color:#fff;text-shadow:0 3px 12px #000,0 0 22px #000;letter-spacing:.01em}
+.subtitle{position:absolute;z-index:12;bottom:9%;left:5%;right:5%;min-height:2.4em;text-align:center;font-family:system-ui,"Noto Sans Devanagari",sans-serif;font-weight:900;font-size:clamp(25px,6vw,48px);line-height:1.35;color:#ffe34d;text-shadow:0 3px 12px #000,0 0 22px #000;letter-spacing:.01em}
 .chapter{position:absolute;z-index:12;top:6%;left:5%;font:600 clamp(10px,1vw,16px) system-ui,sans-serif;letter-spacing:.28em;color:#d6c8ae88;text-transform:uppercase}
 .clock{position:absolute;z-index:12;top:5%;right:5%;font:300 clamp(28px,4vw,66px) system-ui,sans-serif;letter-spacing:.12em;color:#e5e1d7;text-shadow:0 0 20px #fff5}
 #s1 .lamp{animation:lampflicker 6s infinite}#s1 .boy{animation:breath 3.4s ease-in-out infinite}
 #s2 .sceneLight{opacity:0}#s2 .lightpool{opacity:0}#s2 .lamp:after{opacity:.04}#s2 .boy{animation:breath 3.4s infinite}
-#s3 .door{animation:none}#s3 .fog{opacity:.25}
+#s3 .door{animation:doorRattle .16s infinite}#s1 .room,#s2 .room,#s3 .room,#s4 .room{animation:cinemaZoom 18s ease-in-out infinite alternate;transform-origin:center}#s3 .fog{opacity:.25}
 #s4 .shadowfigure{opacity:1;transform:translateX(0) scale(1)}#s4 .boy{animation:freeze .5s both}
 #s4.jump .shadowfigure{animation:jump 0.22s 3 alternate}#s4.jump .vignette{animation:flash .12s 4}
-@keyframes rain{to{background-position:0 54px}}@keyframes fog{to{transform:translateX(12%) scale(1.15)}}@keyframes breath{to{transform:translateY(-7px)}}@keyframes freeze{to{transform:translateX(-2%)}}@keyframes lampflicker{0%,5%,8%,10%,100%{filter:brightness(1)}6%,9%{filter:brightness(.25)}}@keyframes jump{from{transform:translateX(0) scale(1)}to{transform:translateX(-12px) scale(1.13)}}@keyframes flash{50%{background:radial-gradient(ellipse,#fff3,transparent 70%)}}
+@keyframes rain{to{background-position:0 54px}}@keyframes doorRattle{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-.7deg)}75%{transform:translateX(5px) rotate(.7deg)}}@keyframes cinemaZoom{from{scale:1}to{scale:1.055}}@keyframes fog{to{transform:translateX(12%) scale(1.15)}}@keyframes breath{to{transform:translateY(-7px)}}@keyframes freeze{to{transform:translateX(-2%)}}@keyframes lampflicker{0%,5%,8%,10%,100%{filter:brightness(1)}6%,9%{filter:brightness(.25)}}@keyframes jump{from{transform:translateX(0) scale(1)}to{transform:translateX(-12px) scale(1.13)}}@keyframes flash{50%{background:radial-gradient(ellipse,#fff3,transparent 70%)}}
 #controls{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(90%,600px);padding:26px;background:#03050bd9;border:1px solid #b9a77a55;border-radius:18px;backdrop-filter:blur(12px);text-align:center;transition:opacity .5s}
 #controls.hidden{opacity:0;pointer-events:none}button{border:1px solid #c6b58c66;border-radius:999px;padding:14px 26px;background:#171a20;color:#f4eee2;font:700 15px system-ui;cursor:pointer}button.primary{background:#d4c29a;color:#090909}
 #controls p{flex-basis:100%;margin:0;color:#bdb7ab;font:13px/1.6 system-ui}
 #soundnote{position:absolute;z-index:13;left:3%;bottom:2%;font:10px system-ui;color:#c8c1b477;letter-spacing:.04em;pointer-events:none}
-#progress{position:absolute;z-index:20;bottom:0;left:0;height:3px;width:0;background:#cdbb92;box-shadow:0 0 12px #cdbb92;transition:width .1s linear}
+#topMute{position:absolute;z-index:40;top:max(12px,env(safe-area-inset-top));right:14px;border:1px solid #ffe34d88;background:#08090bdc;color:#ffe34d;padding:10px 14px;border-radius:999px;font:700 12px system-ui}#progress{position:absolute;z-index:20;bottom:0;left:0;height:3px;width:0;background:#cdbb92;box-shadow:0 0 12px #cdbb92;transition:width .1s linear}
 #fade{position:absolute;inset:0;z-index:25;background:#000;pointer-events:none;opacity:0;transition:opacity .8s}
 @media (max-aspect-ratio:4/5){.boy{left:29%;bottom:18%}.door{right:4%;height:57%;width:31%}.shadowfigure{right:8%;bottom:16%;width:42%;height:61%}.window{left:5%;width:34%}.subtitle{bottom:9%;font-size:clamp(20px,5vw,34px)}}
 </style>
@@ -70,7 +70,7 @@
 <div class="chapter">IT WAS BEHIND HIM</div><div class="clock">12:00</div><div class="subtitle" id="sub4"></div>
 </section>
 <div class="vignette"></div><div class="grain"></div><div id="soundnote">SOUND DESIGN: LOW DRONE · DISTANT RAIN · THREE DRY KNOCKS · SUB BASS HIT AT 59s</div>
-<div id="progress"></div><div id="fade"></div>
+<button id="topMute">🔊 SOUND ON</button><div id="progress"></div><div id="fade"></div>
 <div id="controls"><h1 style="font:600 clamp(22px,4vw,38px) Georgia;margin:0;color:#e4d6b8">12:00 AM</h1><p>एक 60 सेकंड की सिनेमैटिक हॉरर कहानी। हेडफ़ोन लगाएँ और आवाज़ चालू रखें।</p><button class="primary" id="start">▶ PLAY HORROR SHORT</button><button id="mute">🔊 SOUND ON</button><button id="full">⛶ FULLSCREEN</button><p>Music suggestion: धीमा dark ambient drone + distant rain. Audio effects are synthesized in your browser; no external assets.</p></div>
 </main>
 <script>
@@ -81,28 +81,32 @@ const scenes=[
 {id:"s3",start:25,end:45,text:"दरवाज़े पर तीन बार दस्तक हुई… मगर बाहर कोई नहीं था।",voice:"तभी दरवाज़े पर तीन बार दस्तक हुई। मैंने दरवाज़ा खोला, लेकिन बाहर कोई नहीं था।"},
 {id:"s4",start:45,end:60,text:"मैंने पीछे मुड़कर देखा… और वो मेरे बिल्कुल पीछे था!",voice:"मैंने पीछे मुड़कर देखा, और वो मेरे बिल्कुल पीछे था!"}
 ];
-let started=false,muted=false,ctx=null,master=null,raf=0,begin=0,lastKnock=-1,voice=null,typingTimer=null;
+let started=false,muted=false,ctx=null,master=null,raf=0,begin=0,lastKnock=-1,voice=null,typingTimer=null,droneOsc=[],heartbeatTimer=null;
 const $=id=>document.getElementById(id);
 function audio(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=.52;master.connect(ctx.destination)}if(ctx.state==="suspended")ctx.resume();master.gain.setTargetAtTime(muted?0:.52,ctx.currentTime,.04)}
 function osc(f,dur,type="sine",vol=.12,slide=0,delay=0){if(!ctx||muted)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f+slide),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.04)}
 function noise(dur,vol,cutoff=800,delay=0){if(!ctx||muted)return;const n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime+delay;s.buffer=b;f.type="lowpass";f.frequency.value=cutoff;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t)}
-function knock(){osc(105,.16,"triangle",.55,-45);noise(.12,.2,420)}
-function ambience(){if(!ctx||muted)return;osc(48,58,"sine",.035,-8);osc(73,58,"triangle",.018,-9);noise(58,.018,260)}
+function knock(){osc(92,.22,"triangle",.62,-48);noise(.16,.26,360);osc(54,.28,"sine",.22,-18,.02)}
+function thunder(){noise(2.4,.22,180);osc(38,2.2,"sawtooth",.2,-24,.05)}
+function heartbeat(){if(muted||!ctx)return;osc(72,.11,"sine",.18,-22);osc(58,.14,"sine",.14,-18,.18)}
+function startDrone(){if(!ctx||muted)return;osc(42,58,"sine",.035,-7);osc(55,58,"triangle",.018,-9);noise(58,.012,240);heartbeatTimer=setInterval(heartbeat,1250)}
+function ambience(){startDrone()}
 function typeText(el,text){clearInterval(typingTimer);el.textContent="";let i=0;typingTimer=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typingTimer)},48)}
 function showScene(s){document.querySelectorAll(".scene").forEach(x=>x.classList.toggle("active",x.id===s.id));typeText($("sub"+s.id.slice(1)),s.text);if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.voice);u.lang="hi-IN";u.rate=.88;u.pitch=.78;const v=speechSynthesis.getVoices().filter(x=>/^hi/i.test(x.lang));if(v.length)u.voice=v[0];speechSynthesis.speak(u)}}
 function jump(){const s=$("s4");s.classList.add("jump");$("fade").style.opacity=".72";osc(42,1.8,"sawtooth",.75,-18);noise(.8,.65,180);osc(880,.22,"sine",.16,-500,.12);setTimeout(()=>$("fade").style.opacity="0",140);setTimeout(()=>s.classList.remove("jump"),850)}
-function tick(now){const t=(now-begin)/1000;if(t>=60){$("progress").style.width="100%";$("controls").classList.remove("hidden");$("controls").querySelector("h1").textContent="THE END";$("start").textContent="↻ WATCH AGAIN";started=false;cancelAnimationFrame(raf);if("speechSynthesis"in window)speechSynthesis.cancel();return}
+function tick(now){const t=(now-begin)/1000;if(t>=60){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}$("progress").style.width="100%";$("controls").classList.remove("hidden");$("controls").querySelector("h1").textContent="THE END";$("start").textContent="↻ WATCH AGAIN";started=false;cancelAnimationFrame(raf);if("speechSynthesis"in window)speechSynthesis.cancel();return}
 $("progress").style.width=(t/60*100)+"%";
-const s=scenes.find(x=>t>=x.start&&t<x.end);if(s&&$(""+s.id).dataset.seen!=="1"){$(""+s.id).dataset.seen="1";showScene(s);if(s.id==="s1")ambience();if(s.id==="s2"){osc(55,1.4,"sawtooth",.25,-45);noise(.8,.12,500)}}
+const s=scenes.find(x=>t>=x.start&&t<x.end);if(s&&$(""+s.id).dataset.seen!=="1"){$(""+s.id).dataset.seen="1";showScene(s);if(s.id==="s1")ambience();if(s.id==="s2"){osc(55,1.4,"sawtooth",.25,-45);noise(.8,.12,500);thunder()}}
 if(t>=28&&t<28.5&&lastKnock<0){lastKnock=0;knock()}
 if(t>=32&&t<32.5&&lastKnock<1){lastKnock=1;knock()}
 if(t>=36&&t<36.5&&lastKnock<2){lastKnock=2;knock()}
 if(t>=45&&t<45.3&&$("s4").dataset.shadow!=="1"){$("s4").dataset.shadow="1";osc(62,5,"sine",.09,-20)}
 if(t>=58.8&&$("s4").dataset.jump!=="1"){$("s4").dataset.jump="1";jump()}
 raf=requestAnimationFrame(tick)}
-function start(){audio();if(!ctx){$("controls").querySelector("p").textContent="इस ब्राउज़र में ऑडियो उपलब्ध नहीं है; दृश्य फिर भी चलेंगे।";}if("speechSynthesis"in window)speechSynthesis.cancel();document.querySelectorAll(".scene").forEach(x=>{delete x.dataset.seen;delete x.dataset.shadow;delete x.dataset.jump;x.classList.remove("jump")});lastKnock=-1;begin=performance.now();started=true;$("controls").classList.add("hidden");$("fade").style.opacity="1";setTimeout(()=>$("fade").style.opacity="0",300);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function start(){audio();if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}if(!ctx){$("controls").querySelector("p").textContent="इस ब्राउज़र में ऑडियो उपलब्ध नहीं है; दृश्य फिर भी चलेंगे।";}if("speechSynthesis"in window)speechSynthesis.cancel();document.querySelectorAll(".scene").forEach(x=>{delete x.dataset.seen;delete x.dataset.shadow;delete x.dataset.jump;x.classList.remove("jump")});lastKnock=-1;begin=performance.now();started=true;$("controls").classList.add("hidden");$("fade").style.opacity="1";setTimeout(()=>$("fade").style.opacity="0",300);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 $("start").addEventListener("click",start);
-$("mute").addEventListener("click",()=>{muted=!muted;$("mute").textContent=muted?"🔇 SOUND OFF":"🔊 SOUND ON";audio()});
+$("mute").addEventListener("click",toggleMute);$("topMute").addEventListener("click",toggleMute);
+function toggleMute(){muted=!muted;const label=muted?"🔇 SOUND OFF":"🔊 SOUND ON";$("mute").textContent=label;$("topMute").textContent=label;audio();if(muted&&heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}else if(!muted&&started)startDrone()}
 $("full").addEventListener("click",()=>{const el=$("film");if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&started){cancelAnimationFrame(raf);if("speechSynthesis"in window)speechSynthesis.pause()}else if(!document.hidden&&started){if("speechSynthesis"in window)speechSynthesis.resume();begin=performance.now()-parseFloat($("progress").style.width||0)*.6*1000;raf=requestAnimationFrame(tick)}});
 if("speechSynthesis"in window)speechSynthesis.getVoices();
