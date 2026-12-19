@@ -13,7 +13,7 @@ h2{font-size:18px;margin:2px}.hint{font-size:12px;color:#aaa4bd;margin:0;text-al
 .window:before,.window:after{content:"";position:absolute;background:#414a65}.window:before{width:4px;height:100%;left:50%}.window:after{height:4px;width:100%;top:50%}
 .city{position:absolute;right:8%;bottom:34%;width:39%;height:19%;background:linear-gradient(90deg,#080c18 0 18%,#171e32 18% 31%,#080c18 31% 50%,#171e32 50% 67%,#080c18 67%);clip-path:polygon(0 35%,18% 35%,18% 0,34% 0,34% 50%,53% 50%,53% 15%,72% 15%,72% 40%,100% 40%,100% 100%,0 100%)}
 .floor{position:absolute;bottom:0;left:0;width:100%;height:36%;background:linear-gradient(170deg,#171c2b,#070910)}
-.person{position:absolute;z-index:4;left:24%;bottom:10%;width:145px;height:250px;transition:transform .7s}
+.person{position:absolute;z-index:4;left:24%;bottom:10%;width:145px;height:250px;transition:transform .7s;transform-origin:50% 90%}.face{box-shadow:inset -7px -4px 12px #5c303044}.mouth{position:absolute;z-index:6;left:71px;top:91px;width:13px;height:3px;border-radius:50%;background:#54242b;transition:height .08s}.stage.talking .mouth{height:9px;animation:lip .19s infinite alternate}.stage.talking .person{animation:talkBob .42s infinite alternate}
 .hair{position:absolute;left:35px;top:0;width:85px;height:93px;border-radius:48% 48% 35% 35%;background:#090a12;z-index:3}
 .face{position:absolute;left:49px;top:30px;width:58px;height:76px;border-radius:45%;background:linear-gradient(110deg,#e9bba6,#a97070)}
 .fringe{position:absolute;z-index:4;left:39px;top:13px;width:82px;height:55px;background:#080911;clip-path:polygon(0 0,100% 0,91% 78%,70% 48%,56% 100%,38% 54%,20% 92%,8% 60%)}
@@ -29,27 +29,27 @@ h2{font-size:18px;margin:2px}.hint{font-size:12px;color:#aaa4bd;margin:0;text-al
 .ceiling:after{content:"";position:absolute;left:42%;top:20%;width:100px;height:150px;background:#020308;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);filter:blur(4px)}
 .rain{position:absolute;inset:-10%;z-index:8;pointer-events:none;opacity:.4;background-image:repeating-linear-gradient(105deg,transparent 0 20px,#b5caff66 21px,#b5caff66 22px,transparent 23px 39px);animation:rain .4s linear infinite}
 .caption{position:absolute;z-index:10;top:6%;left:6%;right:6%;font-weight:850;font-size:clamp(20px,5vw,27px);text-align:center;line-height:1.3;text-shadow:0 3px 9px #000;min-height:70px}
-.subtitle{position:absolute;z-index:10;bottom:5%;left:7%;right:7%;text-align:center;font-size:15px;font-weight:650;text-shadow:0 2px 8px #000;line-height:1.4}
+.subtitle{position:absolute;z-index:10;bottom:5%;left:7%;right:7%;text-align:center;font-size:15px;font-weight:750;text-shadow:0 2px 8px #000;line-height:1.4;background:#080b14a8;border:1px solid #ffffff22;border-radius:13px;padding:10px 12px;backdrop-filter:blur(5px)}
 .vignette{position:absolute;inset:0;z-index:9;box-shadow:inset 0 0 85px #000b;pointer-events:none}
-.stage.turn .person{transform:translateX(70px) rotateY(180deg)}.stage.showmsg .phone{transform:rotate(-5deg) scale(1.12);right:15%;bottom:25%}
+.stage.turn .person{transform:translateX(70px) rotateY(180deg)}.stage.showmsg .phone{animation:phonePulse 1.3s ease-in-out infinite}.stage.silhouette .shadow{animation:shadowPulse 2.2s ease-in-out infinite}.stage.blackout{animation:finalShake .16s 3}.stage.mirror .person{transform:translateX(-10px) scale(1.035)}.stage.ceiling .person{transform:translateY(9px) rotate(-2deg)}.stage.showmsg .phone{transform:rotate(-5deg) scale(1.12);right:15%;bottom:25%}
 .stage.silhouette .shadow{opacity:.95}.stage.mirror .mirror{opacity:1}.stage.ceiling .ceiling{opacity:1}.stage.blackout .bg{filter:brightness(.12)}.stage.blackout .person{filter:brightness(.1)}
 .controls{order:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:430px}
 button{border:0;border-radius:999px;padding:11px 16px;background:#c4a8ff;color:#171222;font-weight:750;font-size:14px}button.alt{background:#28243a;color:#eee}
 .status{order:2;font-size:12px;color:#c4a8ff;min-height:17px;text-align:center}.note{order:3;font-size:11px;color:#9993ad;text-align:center;max-width:420px;line-height:1.5}
-@keyframes rain{to{background-position:0 39px}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes rain{to{background-position:0 39px}}@keyframes lip{from{transform:scaleY(.45)}to{transform:scaleY(1.2)}}@keyframes talkBob{from{translate:0 0}to{translate:0 -3px}}@keyframes phonePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.8)}}@keyframes shadowPulse{0%,100%{opacity:.65}50%{opacity:1;transform:scale(1.04)}}@keyframes finalShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 </style></head>
 <body>
 <h2>🎬 Reels Studio · Hindi Anime</h2><p class="hint">Voice narration + matching scene visuals + subtitles</p>
 <div class="stage" id="stage">
 <div class="bg"></div><div class="moon"></div><div class="window"></div><div class="city"></div><div class="floor"></div>
 <div class="mirror"></div><div class="ceiling"></div>
-<div class="person"><div class="hair"></div><div class="face"></div><div class="fringe"></div><div class="eye one"></div><div class="eye two"></div><div class="body"></div></div>
+<div class="person"><div class="hair"></div><div class="face"></div><div class="mouth"></div><div class="fringe"></div><div class="eye one"></div><div class="eye two"></div><div class="body"></div></div>
 <div class="shadow"></div><div class="phone"><div class="phoneScreen">12:00 AM<div class="msg" id="msg">पीछे मत देखना</div></div></div>
 <div class="rain"></div><div class="vignette"></div><div class="caption" id="caption">उस रात 12 बजे…</div><div class="subtitle" id="subtitle">मेरे फोन पर एक मैसेज आया।</div>
 </div>
 <div class="controls"><button id="play">▶ Play Reel</button><button class="alt" id="restart">↻ Restart</button><button class="alt" id="voice">🗣 Voice: On</button><button class="alt" id="sfx">🔊 SFX: On</button><button class="alt" id="full">⛶ Fullscreen</button></div>
 <div class="status" id="status">Tap Play Reel to hear the Hindi narration.</div>
-<p class="note">Voice selects the deepest available Hindi male-sounding voice on your device. For a studio-quality recorded voice, a separate licensed AI voice service and audio file are required.</p>
+<p class="note">Cinematic camera movement · animated character reactions · narration-timed mouth movement · scene sound design. Voice quality depends on Hindi voices installed on your phone.</p>
 <script>
 const scenes=[
 {caption:"उस रात 12 बजे…",line:"रात के ठीक बारह बजे, मेरे फोन पर एक अनजान नंबर से मैसेज आया।",msg:"NEW MESSAGE",classes:["showmsg"]},
@@ -77,13 +77,13 @@ function pickMaleHindiVoice(){
  const femaleHints=/female|woman|lekha|swara|priya|neha|kavya/i;
  return hindi.find(v=>maleHints.test(v.name))||hindi.find(v=>!femaleHints.test(v.name))||null;
 }
-function cancelVoice(){if("speechSynthesis"in window) speechSynthesis.cancel();if(watchdog)clearTimeout(watchdog)}
+function cancelVoice(){if("speechSynthesis"in window) speechSynthesis.cancel();if(watchdog)clearTimeout(watchdog);stage.classList.remove("talking")}
 function paint(){const s=scenes[idx];stage.className="stage "+s.classes.join(" ");caption.textContent=s.caption;subtitle.textContent=s.line;msg.textContent=s.msg;status.textContent="Scene "+(idx+1)+" / "+scenes.length}
 function next(){if(!playing)return;idx++;if(idx>=scenes.length){finish();return}runScene()}
 function runScene(){paint();sceneSfx(idx);if(!voiceOn||!("speechSynthesis"in window)){watchdog=setTimeout(next,4800);return}
 const u=new SpeechSynthesisUtterance(scenes[idx].line);u.lang="hi-IN";u.rate=.92;u.pitch=1.02;
 selectedHindiVoice=pickMaleHindiVoice();if(selectedHindiVoice)u.voice=selectedHindiVoice;u.rate=.86;u.pitch=.78;
-let ended=false;const done=()=>{if(ended)return;ended=true;if(watchdog)clearTimeout(watchdog);watchdog=setTimeout(next,850)};
+let ended=false;u.onstart=()=>stage.classList.add("talking");const done=()=>{if(ended)return;ended=true;stage.classList.remove("talking");if(watchdog)clearTimeout(watchdog);watchdog=setTimeout(next,850)};
 u.onend=done;u.onerror=done;watchdog=setTimeout(done,Math.max(5200,scenes[idx].line.length*115));speechSynthesis.speak(u)}
 function finish(){playing=false;cancelVoice();stopAmbient();playBtn.textContent="▶ Play Reel";status.textContent="Reel finished · tap Restart to watch again";idx=scenes.length-1;paint()}
 function start(){cancelVoice();stopAmbient();audioReady();idx=0;playing=true;playBtn.textContent="Ⅱ Pause";runScene()}
