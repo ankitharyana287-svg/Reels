@@ -71,7 +71,7 @@
 </section>
 <div class="vignette"></div><div class="grain"></div><div id="soundnote">SOUND DESIGN: LOW DRONE · DISTANT RAIN · THREE DRY KNOCKS · SUB BASS HIT AT 59s</div>
 <div id="progress"></div><div id="fade"></div>
-<div id="controls"><h1 style="font:600 clamp(22px,4vw,38px) Georgia;margin:0;color:#e4d6b8">12:00 AM</h1><p>एक 60 सेकंड की सिनेमैटिक हॉरर कहानी। हेडफ़ोन लगाएँ और आवाज़ चालू रखें।</p><button class="primary" id="start">▶ PLAY HORROR SHORT</button><button id="mute">🔊 SOUND ON</button><p>Music suggestion: धीमा dark ambient drone + distant rain. Audio effects are synthesized in your browser; no external assets.</p></div>
+<div id="controls"><h1 style="font:600 clamp(22px,4vw,38px) Georgia;margin:0;color:#e4d6b8">12:00 AM</h1><p>एक 60 सेकंड की सिनेमैटिक हॉरर कहानी। हेडफ़ोन लगाएँ और आवाज़ चालू रखें।</p><button class="primary" id="start">▶ PLAY HORROR SHORT</button><button id="mute">🔊 SOUND ON</button><button id="full">⛶ FULLSCREEN</button><p>Music suggestion: धीमा dark ambient drone + distant rain. Audio effects are synthesized in your browser; no external assets.</p></div>
 </main>
 <script>
 (()=>{
@@ -103,6 +103,7 @@ raf=requestAnimationFrame(tick)}
 function start(){audio();if(!ctx){$("controls").querySelector("p").textContent="इस ब्राउज़र में ऑडियो उपलब्ध नहीं है; दृश्य फिर भी चलेंगे।";}if("speechSynthesis"in window)speechSynthesis.cancel();document.querySelectorAll(".scene").forEach(x=>{delete x.dataset.seen;delete x.dataset.shadow;delete x.dataset.jump;x.classList.remove("jump")});lastKnock=-1;begin=performance.now();started=true;$("controls").classList.add("hidden");$("fade").style.opacity="1";setTimeout(()=>$("fade").style.opacity="0",300);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 $("start").addEventListener("click",start);
 $("mute").addEventListener("click",()=>{muted=!muted;$("mute").textContent=muted?"🔇 SOUND OFF":"🔊 SOUND ON";audio()});
+$("full").addEventListener("click",()=>{const el=$("film");if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&started){cancelAnimationFrame(raf);if("speechSynthesis"in window)speechSynthesis.pause()}else if(!document.hidden&&started){if("speechSynthesis"in window)speechSynthesis.resume();begin=performance.now()-parseFloat($("progress").style.width||0)*.6*1000;raf=requestAnimationFrame(tick)}});
 if("speechSynthesis"in window)speechSynthesis.getVoices();
 })();
