@@ -49,7 +49,7 @@ button{border:0;border-radius:999px;padding:11px 16px;background:#c4a8ff;color:#
 </div>
 <div class="controls"><button id="play">▶ Play Reel</button><button class="alt" id="restart">↻ Restart</button><button class="alt" id="voice">🗣 Voice: On</button><button class="alt" id="full">⛶ Fullscreen</button></div>
 <div class="status" id="status">Tap Play Reel to hear the Hindi narration.</div>
-<p class="note">Hindi voice depends on the voices installed in your browser/device. If no Hindi voice is available, captions and scene animation will still play.</p>
+<p class="note">Voice selects the deepest available Hindi male-sounding voice on your device. For a studio-quality recorded voice, a separate licensed AI voice service and audio file are required.</p>
 <script>
 const scenes=[
 {caption:"उस रात 12 बजे…",line:"रात के ठीक बारह बजे, मेरे फोन पर एक अनजान नंबर से मैसेज आया।",msg:"NEW MESSAGE",classes:["showmsg"]},
@@ -60,14 +60,22 @@ const scenes=[
 {caption:"तभी ऊपर से आवाज़ आई…",line:"तभी छत की तरफ़ से किसी के चलने की आवाज़ आई। मैंने धीरे से ऊपर देखा।",msg:"LOOK UP",classes:["ceiling","silhouette"]},
 {caption:"आखिरी मैसेज…",line:"फोन पर आखिरी मैसेज चमका—मैं तुम्हारे कमरे के अंदर हूँ।",msg:"I'M INSIDE.",classes:["showmsg","ceiling","blackout"]}
 ];
-let idx=0,playing=false,voiceOn=true,watchdog=null;
+let idx=0,playing=false,voiceOn=true,watchdog=null,selectedHindiVoice=null;
 const stage=document.getElementById("stage"),caption=document.getElementById("caption"),subtitle=document.getElementById("subtitle"),msg=document.getElementById("msg"),status=document.getElementById("status"),playBtn=document.getElementById("play");
+function pickMaleHindiVoice(){
+ if(!("speechSynthesis"in window))return null;
+ const all=speechSynthesis.getVoices();
+ const hindi=all.filter(v=>/^hi(-|_)?/i.test(v.lang)||/hindi/i.test(v.name));
+ const maleHints=/male|man|amit|ravi|rahul|aditya|arjun|hemant|madhur|veer|deepak/i;
+ const femaleHints=/female|woman|lekha|swara|priya|neha|kavya/i;
+ return hindi.find(v=>maleHints.test(v.name))||hindi.find(v=>!femaleHints.test(v.name))||null;
+}
 function cancelVoice(){if("speechSynthesis"in window) speechSynthesis.cancel();if(watchdog)clearTimeout(watchdog)}
 function paint(){const s=scenes[idx];stage.className="stage "+s.classes.join(" ");caption.textContent=s.caption;subtitle.textContent=s.line;msg.textContent=s.msg;status.textContent="Scene "+(idx+1)+" / "+scenes.length}
 function next(){if(!playing)return;idx++;if(idx>=scenes.length){finish();return}runScene()}
 function runScene(){paint();if(!voiceOn||!("speechSynthesis"in window)){watchdog=setTimeout(next,4800);return}
 const u=new SpeechSynthesisUtterance(scenes[idx].line);u.lang="hi-IN";u.rate=.92;u.pitch=1.02;
-const voices=speechSynthesis.getVoices();const hindi=voices.find(v=>v.lang.toLowerCase().startsWith("hi"));if(hindi)u.voice=hindi;
+selectedHindiVoice=pickMaleHindiVoice();if(selectedHindiVoice)u.voice=selectedHindiVoice;u.rate=.86;u.pitch=.78;
 let ended=false;const done=()=>{if(ended)return;ended=true;if(watchdog)clearTimeout(watchdog);watchdog=setTimeout(next,850)};
 u.onend=done;u.onerror=done;watchdog=setTimeout(done,Math.max(5200,scenes[idx].line.length*115));speechSynthesis.speak(u)}
 function finish(){playing=false;cancelVoice();playBtn.textContent="▶ Play Reel";status.textContent="Reel finished · tap Restart to watch again";idx=scenes.length-1;paint()}
@@ -76,5 +84,6 @@ playBtn.onclick=()=>{if(playing){playing=false;cancelVoice();playBtn.textContent
 document.getElementById("restart").onclick=start;
 document.getElementById("voice").onclick=()=>{voiceOn=!voiceOn;document.getElementById("voice").textContent=voiceOn?"🗣 Voice: On":"🔇 Voice: Off";if(playing){cancelVoice();runScene()}};
 document.getElementById("full").onclick=()=>{if(stage.requestFullscreen)stage.requestFullscreen();else status.textContent="Fullscreen is not available in this browser"};
+if("speechSynthesis"in window){speechSynthesis.onvoiceschanged=()=>{selectedHindiVoice=pickMaleHindiVoice()};selectedHindiVoice=pickMaleHindiVoice()}
 paint();
 </script></body></html>
