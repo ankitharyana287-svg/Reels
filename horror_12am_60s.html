@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020306">
+<title>12:00 AM — A Horror Short</title>
+<style>
+:root{--ink:#020306;--white:#f3f1f6;--red:#9d1522;--gold:#d7c7a0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Georgia,"Noto Serif Devanagari",serif}
+#film{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#020306;isolation:isolate}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#18202a 0,#080c12 48%,#010204 100%)}
+.scene.active{opacity:1;visibility:visible}
+.room{position:absolute;inset:0;background:linear-gradient(180deg,#080c14 0 8%,transparent 45%),linear-gradient(90deg,#05070b 0 8%,transparent 35% 72%,#030407 100%)}
+.wall{position:absolute;inset:0 0 25%;background:linear-gradient(120deg,#101722,#171d26 50%,#080b10);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.floor{position:absolute;bottom:-8%;left:-5%;width:110%;height:38%;background:repeating-linear-gradient(90deg,#090c12 0 2px,#11151d 3px 90px);transform:perspective(500px) rotateX(12deg);transform-origin:bottom}
+.window{position:absolute;left:12%;top:10%;width:23%;height:47%;border:clamp(8px,1.2vw,22px) solid #080b10;background:linear-gradient(#050d19,#101a27);box-shadow:0 0 0 2px #303744,inset 0 0 40px #142b44}
+.window:before{content:"";position:absolute;left:49%;top:0;height:100%;width:5px;background:#202a37;box-shadow:0 0 10px #000}.window:after{content:"";position:absolute;top:50%;left:0;width:100%;height:5px;background:#202a37}
+.moon{position:absolute;right:18%;top:14%;width:clamp(36px,6vw,105px);aspect-ratio:1;border-radius:50%;background:#d7dfdf;box-shadow:0 0 55px #b9d9e655}
+.rain{position:absolute;inset:-15%;opacity:.24;background-image:repeating-linear-gradient(104deg,transparent 0 28px,#b5cde455 29px,#b5cde455 31px,transparent 32px 54px);animation:rain .42s linear infinite;pointer-events:none}
+.lamp{position:absolute;left:47%;top:0;width:6px;height:14%;background:#161a20}.lamp:after{content:"";position:absolute;top:92%;left:50%;transform:translateX(-50%);width:clamp(80px,12vw,220px);height:clamp(42px,6vw,100px);background:#b9a77a;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);filter:drop-shadow(0 0 28px #d6bd7a)}
+.lightpool{position:absolute;inset:0;background:radial-gradient(ellipse at 49% 38%,#c4ae7040 0,transparent 46%);transition:opacity .8s}
+.door{position:absolute;right:12%;bottom:22%;height:65%;width:clamp(150px,19vw,350px);background:linear-gradient(90deg,#19120f,#33251d 48%,#110d0b);border:clamp(8px,1vw,17px) solid #090807;box-shadow:inset 0 0 0 3px #584235,0 0 35px #000;transform-origin:right center;transition:transform .16s}
+.door:before{content:"";position:absolute;inset:8% 10%;border:3px solid #49372b;box-shadow:inset 0 0 22px #000}.knob{position:absolute;right:13%;top:52%;width:clamp(9px,1vw,17px);aspect-ratio:1;border-radius:50%;background:#a58a58;box-shadow:0 0 12px #c6a76a66}
+.boy{position:absolute;left:42%;bottom:16%;width:clamp(130px,18vw,310px);height:clamp(230px,48vh,510px);z-index:4;filter:drop-shadow(0 15px 25px #000)}
+.head{position:absolute;left:28%;top:0;width:46%;height:30%;border-radius:48% 48% 42% 42%;background:linear-gradient(100deg,#17171b,#050608 70%);box-shadow:inset -9px -3px 16px #000}
+.hair{position:absolute;left:24%;top:-2%;width:53%;height:22%;background:#030406;border-radius:55% 55% 20% 20%;clip-path:polygon(0 0,100% 0,93% 76%,74% 48%,61% 100%,43% 57%,25% 91%,7% 61%)}
+.neck{position:absolute;left:43%;top:24%;width:16%;height:13%;background:#161318}
+.torso{position:absolute;left:13%;top:32%;width:75%;height:68%;background:linear-gradient(90deg,#080a0f,#20232b 48%,#080a0f);clip-path:polygon(25% 0,75% 0,100% 18%,88% 100%,12% 100%,0 18%);border-radius:28% 28% 0 0}
+.arm{position:absolute;top:39%;height:54%;width:18%;background:linear-gradient(90deg,#090a0e,#1a1c22);border-radius:40%;z-index:-1}.arm.left{left:8%;transform:rotate(8deg)}.arm.right{right:5%;transform:rotate(-8deg)}
+.shadowfigure{position:absolute;z-index:5;right:22%;bottom:13%;width:clamp(160px,20vw,370px);height:clamp(310px,65vh,700px);opacity:0;transform:translateX(80px) scale(.86);transform-origin:bottom;transition:opacity 1.3s,transform 2s;filter:blur(1px);background:radial-gradient(ellipse at 50% 18%,#010102 0 17%,transparent 18%),linear-gradient(90deg,transparent 4%,#010102 20% 80%,transparent 96%);clip-path:polygon(33% 0,67% 0,81% 17%,75% 35%,100% 100%,0 100%,25% 35%,19% 17%)}
+.shadowfigure:before{content:"";position:absolute;left:20%;right:20%;top:17%;height:8%;background:linear-gradient(90deg,transparent,#06070b 30% 70%,transparent);filter:blur(12px)}
+.fog{position:absolute;z-index:6;left:-20%;right:-20%;bottom:4%;height:28%;opacity:.17;background:radial-gradient(ellipse,#aeb7c333 0,transparent 65%);filter:blur(25px);animation:fog 12s ease-in-out infinite alternate}
+.vignette{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,#000b 100%)}
+.grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.subtitle{position:absolute;z-index:12;bottom:7%;left:6%;right:6%;min-height:2.4em;text-align:center;font-family:system-ui,"Noto Sans Devanagari",sans-serif;font-weight:800;font-size:clamp(23px,3.1vw,54px);line-height:1.35;color:#fff;text-shadow:0 3px 12px #000,0 0 22px #000;letter-spacing:.01em}
+.chapter{position:absolute;z-index:12;top:6%;left:5%;font:600 clamp(10px,1vw,16px) system-ui,sans-serif;letter-spacing:.28em;color:#d6c8ae88;text-transform:uppercase}
+.clock{position:absolute;z-index:12;top:5%;right:5%;font:300 clamp(28px,4vw,66px) system-ui,sans-serif;letter-spacing:.12em;color:#e5e1d7;text-shadow:0 0 20px #fff5}
+#s1 .lamp{animation:lampflicker 6s infinite}#s1 .boy{animation:breath 3.4s ease-in-out infinite}
+#s2 .sceneLight{opacity:0}#s2 .lightpool{opacity:0}#s2 .lamp:after{opacity:.04}#s2 .boy{animation:breath 3.4s infinite}
+#s3 .door{animation:none}#s3 .fog{opacity:.25}
+#s4 .shadowfigure{opacity:1;transform:translateX(0) scale(1)}#s4 .boy{animation:freeze .5s both}
+#s4.jump .shadowfigure{animation:jump 0.22s 3 alternate}#s4.jump .vignette{animation:flash .12s 4}
+@keyframes rain{to{background-position:0 54px}}@keyframes fog{to{transform:translateX(12%) scale(1.15)}}@keyframes breath{to{transform:translateY(-7px)}}@keyframes freeze{to{transform:translateX(-2%)}}@keyframes lampflicker{0%,5%,8%,10%,100%{filter:brightness(1)}6%,9%{filter:brightness(.25)}}@keyframes jump{from{transform:translateX(0) scale(1)}to{transform:translateX(-12px) scale(1.13)}}@keyframes flash{50%{background:radial-gradient(ellipse,#fff3,transparent 70%)}}
+#controls{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(90%,600px);padding:26px;background:#03050bd9;border:1px solid #b9a77a55;border-radius:18px;backdrop-filter:blur(12px);text-align:center;transition:opacity .5s}
+#controls.hidden{opacity:0;pointer-events:none}button{border:1px solid #c6b58c66;border-radius:999px;padding:14px 26px;background:#171a20;color:#f4eee2;font:700 15px system-ui;cursor:pointer}button.primary{background:#d4c29a;color:#090909}
+#controls p{flex-basis:100%;margin:0;color:#bdb7ab;font:13px/1.6 system-ui}
+#soundnote{position:absolute;z-index:13;left:3%;bottom:2%;font:10px system-ui;color:#c8c1b477;letter-spacing:.04em;pointer-events:none}
+#progress{position:absolute;z-index:20;bottom:0;left:0;height:3px;width:0;background:#cdbb92;box-shadow:0 0 12px #cdbb92;transition:width .1s linear}
+#fade{position:absolute;inset:0;z-index:25;background:#000;pointer-events:none;opacity:0;transition:opacity .8s}
+@media (max-aspect-ratio:4/5){.boy{left:29%;bottom:18%}.door{right:4%;height:57%;width:31%}.shadowfigure{right:8%;bottom:16%;width:42%;height:61%}.window{left:5%;width:34%}.subtitle{bottom:9%;font-size:clamp(20px,5vw,34px)}}
+</style>
+</head>
+<body>
+<main id="film" aria-label="12 AM Hindi horror animation">
+<section class="scene active" id="s1">
+<div class="room"><div class="wall"></div><div class="window"></div><div class="moon"></div><div class="lamp"></div><div class="lightpool"></div><div class="floor"></div><div class="door"><i class="knob"></i></div><div class="boy"><div class="head"></div><div class="hair"></div><div class="neck"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div></div><div class="rain"></div><div class="fog"></div></div>
+<div class="chapter">THE HOUSE · 12 AM</div><div class="clock">12:00</div><div class="subtitle" id="sub1"></div>
+</section>
+<section class="scene" id="s2">
+<div class="room"><div class="wall"></div><div class="window"></div><div class="moon"></div><div class="lamp"></div><div class="lightpool"></div><div class="floor"></div><div class="door"><i class="knob"></i></div><div class="boy"><div class="head"></div><div class="hair"></div><div class="neck"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div></div><div class="rain"></div><div class="fog"></div></div>
+<div class="chapter">THE LIGHTS GO OUT</div><div class="clock">12:00</div><div class="subtitle" id="sub2"></div>
+</section>
+<section class="scene" id="s3">
+<div class="room"><div class="wall"></div><div class="window"></div><div class="moon"></div><div class="lamp"></div><div class="lightpool"></div><div class="floor"></div><div class="door" id="door3"><i class="knob"></i></div><div class="boy"><div class="head"></div><div class="hair"></div><div class="neck"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div></div><div class="rain"></div><div class="fog"></div></div>
+<div class="chapter">THREE KNOCKS · NO ONE THERE</div><div class="clock">12:00</div><div class="subtitle" id="sub3"></div>
+</section>
+<section class="scene" id="s4">
+<div class="room"><div class="wall"></div><div class="window"></div><div class="moon"></div><div class="lamp"></div><div class="lightpool"></div><div class="floor"></div><div class="door"><i class="knob"></i></div><div class="boy"><div class="head"></div><div class="hair"></div><div class="neck"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div></div><div class="shadowfigure"></div><div class="rain"></div><div class="fog"></div></div>
+<div class="chapter">IT WAS BEHIND HIM</div><div class="clock">12:00</div><div class="subtitle" id="sub4"></div>
+</section>
+<div class="vignette"></div><div class="grain"></div><div id="soundnote">SOUND DESIGN: LOW DRONE · DISTANT RAIN · THREE DRY KNOCKS · SUB BASS HIT AT 59s</div>
+<div id="progress"></div><div id="fade"></div>
+<div id="controls"><h1 style="font:600 clamp(22px,4vw,38px) Georgia;margin:0;color:#e4d6b8">12:00 AM</h1><p>एक 60 सेकंड की सिनेमैटिक हॉरर कहानी। हेडफ़ोन लगाएँ और आवाज़ चालू रखें।</p><button class="primary" id="start">▶ PLAY HORROR SHORT</button><button id="mute">🔊 SOUND ON</button><p>Music suggestion: धीमा dark ambient drone + distant rain. Audio effects are synthesized in your browser; no external assets.</p></div>
+</main>
+<script>
+(()=>{
+const scenes=[
+{id:"s1",start:0,end:10,text:"रात के ठीक 12 बजे… घर में मैं बिल्कुल अकेला था।",voice:"रात के ठीक बारह बजे, घर में मैं बिल्कुल अकेला था।"},
+{id:"s2",start:10,end:25,text:"अचानक… घर की सारी लाइटें एक साथ बुझ गईं।",voice:"अचानक घर की सारी लाइटें एक साथ बुझ गईं।"},
+{id:"s3",start:25,end:45,text:"दरवाज़े पर तीन बार दस्तक हुई… मगर बाहर कोई नहीं था।",voice:"तभी दरवाज़े पर तीन बार दस्तक हुई। मैंने दरवाज़ा खोला, लेकिन बाहर कोई नहीं था।"},
+{id:"s4",start:45,end:60,text:"मैंने पीछे मुड़कर देखा… और वो मेरे बिल्कुल पीछे था!",voice:"मैंने पीछे मुड़कर देखा, और वो मेरे बिल्कुल पीछे था!"}
+];
+let started=false,muted=false,ctx=null,master=null,raf=0,begin=0,lastKnock=-1,voice=null,typingTimer=null;
+const $=id=>document.getElementById(id);
+function audio(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=.52;master.connect(ctx.destination)}if(ctx.state==="suspended")ctx.resume();master.gain.setTargetAtTime(muted?0:.52,ctx.currentTime,.04)}
+function osc(f,dur,type="sine",vol=.12,slide=0,delay=0){if(!ctx||muted)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f+slide),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.04)}
+function noise(dur,vol,cutoff=800,delay=0){if(!ctx||muted)return;const n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime+delay;s.buffer=b;f.type="lowpass";f.frequency.value=cutoff;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t)}
+function knock(){osc(105,.16,"triangle",.55,-45);noise(.12,.2,420)}
+function ambience(){if(!ctx||muted)return;osc(48,58,"sine",.035,-8);osc(73,58,"triangle",.018,-9);noise(58,.018,260)}
+function typeText(el,text){clearInterval(typingTimer);el.textContent="";let i=0;typingTimer=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typingTimer)},48)}
+function showScene(s){document.querySelectorAll(".scene").forEach(x=>x.classList.toggle("active",x.id===s.id));typeText($("sub"+s.id.slice(1)),s.text);if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.voice);u.lang="hi-IN";u.rate=.88;u.pitch=.78;const v=speechSynthesis.getVoices().filter(x=>/^hi/i.test(x.lang));if(v.length)u.voice=v[0];speechSynthesis.speak(u)}}
+function jump(){const s=$("s4");s.classList.add("jump");$("fade").style.opacity=".72";osc(42,1.8,"sawtooth",.75,-18);noise(.8,.65,180);osc(880,.22,"sine",.16,-500,.12);setTimeout(()=>$("fade").style.opacity="0",140);setTimeout(()=>s.classList.remove("jump"),850)}
+function tick(now){const t=(now-begin)/1000;if(t>=60){$("progress").style.width="100%";$("controls").classList.remove("hidden");$("controls").querySelector("h1").textContent="THE END";$("start").textContent="↻ WATCH AGAIN";started=false;cancelAnimationFrame(raf);if("speechSynthesis"in window)speechSynthesis.cancel();return}
+$("progress").style.width=(t/60*100)+"%";
+const s=scenes.find(x=>t>=x.start&&t<x.end);if(s&&$(""+s.id).dataset.seen!=="1"){$(""+s.id).dataset.seen="1";showScene(s);if(s.id==="s1")ambience();if(s.id==="s2"){osc(55,1.4,"sawtooth",.25,-45);noise(.8,.12,500)}}
+if(t>=28&&t<28.5&&lastKnock<0){lastKnock=0;knock()}
+if(t>=32&&t<32.5&&lastKnock<1){lastKnock=1;knock()}
+if(t>=36&&t<36.5&&lastKnock<2){lastKnock=2;knock()}
+if(t>=45&&t<45.3&&$("s4").dataset.shadow!=="1"){$("s4").dataset.shadow="1";osc(62,5,"sine",.09,-20)}
+if(t>=58.8&&$("s4").dataset.jump!=="1"){$("s4").dataset.jump="1";jump()}
+raf=requestAnimationFrame(tick)}
+function start(){audio();if(!ctx){$("controls").querySelector("p").textContent="इस ब्राउज़र में ऑडियो उपलब्ध नहीं है; दृश्य फिर भी चलेंगे।";}if("speechSynthesis"in window)speechSynthesis.cancel();document.querySelectorAll(".scene").forEach(x=>{delete x.dataset.seen;delete x.dataset.shadow;delete x.dataset.jump;x.classList.remove("jump")});lastKnock=-1;begin=performance.now();started=true;$("controls").classList.add("hidden");$("fade").style.opacity="1";setTimeout(()=>$("fade").style.opacity="0",300);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+$("start").addEventListener("click",start);
+$("mute").addEventListener("click",()=>{muted=!muted;$("mute").textContent=muted?"🔇 SOUND OFF":"🔊 SOUND ON";audio()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&started){cancelAnimationFrame(raf);if("speechSynthesis"in window)speechSynthesis.pause()}else if(!document.hidden&&started){if("speechSynthesis"in window)speechSynthesis.resume();begin=performance.now()-parseFloat($("progress").style.width||0)*.6*1000;raf=requestAnimationFrame(tick)}});
+if("speechSynthesis"in window)speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
