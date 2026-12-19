@@ -1,63 +1,91 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12:00 AM — Anime Mystery</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>Reels Studio • Anime Mystery</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090b14;color:#f5f3ff;font-family:system-ui,Arial;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px}
-h2{font-size:18px;margin:4px}.stage{width:min(92vw,420px);aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid #38344d;border-radius:18px;background:linear-gradient(#090f24 0%,#151b35 48%,#090b15 100%);box-shadow:0 12px 45px #0009}
-.moon{position:absolute;width:72px;height:72px;border-radius:50%;background:#d7d9ec;right:16%;top:12%;box-shadow:0 0 35px #cbd4ff88}
+h2{font-size:19px;margin:4px}.hint{color:#a9a3bd;font-size:12px;text-align:center;margin:0 0 4px}
+.stage{width:min(94vw,420px);aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid #38344d;border-radius:20px;background:linear-gradient(#080e23 0%,#18213d 48%,#080b14 100%);box-shadow:0 12px 45px #0009;isolation:isolate}
+.sky{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 23%,#3b456d66,transparent 45%),linear-gradient(#090e20,#1b2440 55%,#080b13)}
+.moon{position:absolute;width:68px;height:68px;border-radius:50%;background:#e0e4f4;right:17%;top:12%;box-shadow:0 0 38px #cbd4ff99}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#aabaff 1px,transparent 1.5px);background-size:61px 73px,97px 113px;background-position:5px 8px,31px 42px;opacity:.45}
 .city{position:absolute;bottom:18%;width:100%;height:35%;background:linear-gradient(90deg,#080b16 0 9%,transparent 9% 13%,#0b1020 13% 28%,transparent 28% 34%,#080c18 34% 58%,transparent 58% 64%,#0a0e1c 64% 83%,transparent 83%);clip-path:polygon(0 24%,9% 24%,9% 0,22% 0,22% 34%,35% 34%,35% 10%,51% 10%,51% 28%,66% 28%,66% 0,83% 0,83% 38%,100% 38%,100% 100%,0 100%)}
-.window{position:absolute;bottom:27%;left:12%;width:6px;height:10px;background:#f3dca0;box-shadow:90px -23px #e9ce85,180px 4px #f3dca0,270px -33px #f3dca0}
+.window{position:absolute;bottom:27%;left:12%;width:6px;height:10px;background:#f3dca0;box-shadow:90px -23px #e9ce85,180px 4px #f3dca0,270px -33px #f3dca0;filter:drop-shadow(0 0 5px #ffd98b)}
 .street{position:absolute;bottom:0;width:100%;height:34%;background:linear-gradient(170deg,#111a2b,#05070e);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
-.glow{position:absolute;bottom:0;left:33%;width:34%;height:35%;background:linear-gradient(#6c78a022,#c5b5ff22,transparent);filter:blur(12px)}
-.person{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);width:105px;height:190px;animation:sway 3s ease-in-out infinite}
-.hair{position:absolute;top:0;left:13px;width:80px;height:70px;background:#10101a;border-radius:48% 48% 30% 30%;z-index:3;clip-path:polygon(0 0,100% 0,95% 70%,80% 55%,68% 100%,50% 63%,30% 100%,18% 60%,5% 78%)}
-.head{position:absolute;top:25px;left:25px;width:58px;height:68px;border-radius:45% 45% 48% 48%;background:#d6a58e}
-.fringe{position:absolute;top:18px;left:20px;width:68px;height:40px;background:#11111d;border-radius:50% 50% 20% 20%;z-index:4;clip-path:polygon(0 0,100% 0,90% 80%,70% 48%,58% 100%,40% 52%,22% 90%,10% 60%)}
-.eye{position:absolute;top:56px;width:9px;height:4px;background:#211c28;border-radius:50%;z-index:5}.eye.a{left:37px}.eye.b{left:62px}
-.body{position:absolute;top:83px;left:9px;width:88px;height:110px;background:linear-gradient(90deg,#171827,#25283b,#111522);border-radius:25px 25px 8px 8px}
-.phone{position:absolute;z-index:7;right:8%;bottom:31%;width:88px;height:145px;border:4px solid #62657c;border-radius:15px;background:#101421;box-shadow:0 0 22px #a9b4ff66;transform:rotate(8deg);animation:phone 2s ease-in-out infinite}
+.glow{position:absolute;bottom:0;left:33%;width:34%;height:35%;background:linear-gradient(#6c78a044,#c5b5ff22,transparent);filter:blur(12px)}
+.person{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:120px;height:220px;animation:sway 3s ease-in-out infinite;z-index:4;filter:drop-shadow(0 8px 12px #0009)}
+.hairback{position:absolute;top:5px;left:14px;width:91px;height:90px;background:linear-gradient(120deg,#171523,#070812);border-radius:48% 48% 34% 34%;z-index:2}
+.head{position:absolute;top:29px;left:31px;width:61px;height:73px;border-radius:46% 46% 48% 48%;background:linear-gradient(110deg,#f0c0a6,#b97f79)}
+.fringe{position:absolute;top:17px;left:23px;width:83px;height:53px;background:linear-gradient(110deg,#171523,#080912);border-radius:50% 50% 20% 20%;z-index:4;clip-path:polygon(0 0,100% 0,90% 80%,72% 48%,59% 100%,40% 52%,22% 90%,10% 60%)}
+.ear{position:absolute;top:57px;width:13px;height:22px;background:#d59b8b;border-radius:50%;z-index:1}.ear.left{left:23px}.ear.right{left:87px}
+.eye{position:absolute;top:62px;width:10px;height:5px;background:#211c28;border-radius:50%;z-index:5}.eye.a{left:43px}.eye.b{left:69px}
+.neck{position:absolute;top:91px;left:53px;width:24px;height:22px;background:#bd887d;z-index:1}
+.body{position:absolute;top:105px;left:8px;width:105px;height:115px;background:linear-gradient(90deg,#121522,#34344b 52%,#111522);border-radius:34px 34px 8px 8px;clip-path:polygon(25% 0,75% 0,100% 20%,90% 100%,10% 100%,0 20%)}
+.coat{position:absolute;top:109px;left:48px;width:24px;height:100px;background:linear-gradient(90deg,#aab0c6,#454b66,#aab0c6);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);z-index:2;opacity:.7}
+.phone{position:absolute;z-index:7;right:8%;bottom:30%;width:88px;height:145px;border:4px solid #777d9a;border-radius:15px;background:#101421;box-shadow:0 0 25px #a9b4ff88;transform:rotate(8deg);animation:phone 2s ease-in-out infinite}
 .screen{position:absolute;inset:8px 5px;background:linear-gradient(#222b45,#101522);border-radius:8px;padding:12px 5px;text-align:center;font-size:10px;color:#fff}
 .bubble{background:#4a4d70;padding:7px 5px;border-radius:8px;margin-top:9px;font-size:9px}
-.rain{position:absolute;inset:-20%;opacity:.55;background-image:repeating-linear-gradient(105deg,transparent 0 17px,#a8c5ff66 18px,#a8c5ff66 19px,transparent 20px 35px);background-size:100% 100%;animation:rain .35s linear infinite}
-.caption{position:absolute;left:6%;right:6%;top:7%;text-align:center;text-shadow:0 2px 8px #000;font-weight:750;font-size:clamp(17px,4.5vw,23px);line-height:1.3;z-index:10;animation:fade .6s}
+.rain{position:absolute;inset:-20%;opacity:.58;background-image:repeating-linear-gradient(105deg,transparent 0 17px,#a8c5ff77 18px,#a8c5ff77 19px,transparent 20px 35px);animation:rain .35s linear infinite;z-index:8;pointer-events:none}
+.flash{position:absolute;inset:0;background:#dce5ff;opacity:0;z-index:9;pointer-events:none}
+.stage.lightning .flash{animation:lightning .55s ease-out}
+.caption{position:absolute;left:6%;right:6%;top:7%;text-align:center;text-shadow:0 2px 8px #000;font-weight:800;font-size:clamp(18px,4.7vw,25px);line-height:1.3;z-index:10;transition:opacity .3s}
 .sub{position:absolute;left:8%;right:8%;bottom:5%;text-align:center;font-size:15px;font-weight:650;text-shadow:0 2px 8px #000;z-index:10;min-height:45px}
-.vignette{position:absolute;inset:0;box-shadow:inset 0 0 85px #000b;pointer-events:none}
-.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-button{border:0;border-radius:999px;padding:11px 17px;background:#c4a8ff;color:#171222;font-weight:700}
-button.secondary{background:#28243a;color:#eee}
-.note{max-width:420px;color:#aaa5bd;font-size:12px;text-align:center}
-@keyframes rain{to{background-position:0 35px}}@keyframes sway{50%{transform:translateX(-50%) translateY(-3px)}}@keyframes phone{50%{transform:rotate(5deg) translateY(-4px)}}@keyframes fade{from{opacity:0}to{opacity:1}}
-</style></head>
+.vignette{position:absolute;inset:0;box-shadow:inset 0 0 85px #000b;pointer-events:none;z-index:11}
+.stage.playing .person{animation:sway 2s ease-in-out infinite, zoom 8s ease-in-out infinite}
+.stage.playing .caption{animation:captionIn .45s both}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:440px}
+button{border:0;border-radius:999px;padding:11px 16px;background:#c4a8ff;color:#171222;font-weight:750;font-size:14px}
+button.secondary{background:#28243a;color:#eee}button:disabled{opacity:.45}
+.status{color:#c4a8ff;font-size:12px;min-height:16px;text-align:center}
+.note{max-width:420px;color:#aaa5bd;font-size:12px;text-align:center;line-height:1.5}
+@keyframes rain{to{background-position:0 35px}}@keyframes sway{50%{transform:translateX(-50%) translateY(-5px)}}@keyframes phone{50%{transform:rotate(5deg) translateY(-5px)}}@keyframes lightning{0%,100%{opacity:0}12%{opacity:.7}30%{opacity:0}45%{opacity:.25}60%{opacity:0}}@keyframes zoom{50%{transform:translateX(-50%) scale(1.05)}}@keyframes captionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){body{padding:8px}.controls button{padding:10px 12px;font-size:12px}}
+</style>
+</head>
 <body>
-<h2>🌙 12:00 AM — Anime Mystery</h2>
+<h2>🎬 Reels Studio · Anime Mystery</h2>
+<p class="hint">Vertical 9:16 story • sound • scene effects • recording</p>
 <div class="stage" id="stage">
- <div class="moon"></div><div class="city"></div><div class="window"></div><div class="street"></div><div class="glow"></div>
- <div class="person"><div class="hair"></div><div class="head"></div><div class="fringe"></div><div class="eye a"></div><div class="eye b"></div><div class="body"></div></div>
+ <div class="sky"></div><div class="stars"></div><div class="moon"></div><div class="city"></div><div class="window"></div><div class="street"></div><div class="glow"></div>
+ <div class="person"><div class="hairback"></div><div class="ear left"></div><div class="ear right"></div><div class="head"></div><div class="fringe"></div><div class="eye a"></div><div class="eye b"></div><div class="neck"></div><div class="body"></div><div class="coat"></div></div>
  <div class="phone"><div class="screen">12:00 AM<div class="bubble" id="msg">Don't turn around.</div></div></div>
- <div class="rain"></div><div class="caption" id="title">उस रात 12 बजे…</div><div class="sub" id="sub">मेरे फोन पर एक मैसेज आया।</div><div class="vignette"></div>
+ <div class="rain"></div><div class="flash"></div><div class="caption" id="title">उस रात 12 बजे…</div><div class="sub" id="sub">मेरे फोन पर एक मैसेज आया।</div><div class="vignette"></div>
 </div>
-<div class="controls"><button id="play">▶ Play animation</button><button class="secondary" id="restart">↻ Restart</button><button class="secondary" id="full">⛶ Full screen</button></div>
-<div class="note">Animation preview • इसे browser में खोलें। MP4 बनाने के लिए screen recording इस्तेमाल कर सकते हैं।</div>
+<div class="controls">
+ <button id="play">▶ Play story</button><button class="secondary" id="restart">↻ Restart</button><button class="secondary" id="full">⛶ Fullscreen</button>
+ <button class="secondary" id="sound">🔊 Sound on</button><button class="secondary" id="record">● Record</button>
+</div>
+<div class="status" id="status">Ready · 7 scenes</div>
+<p class="note">Tip: Sound starts after tapping Play. Recording uses your browser's screen-capture permission and may not be supported on every phone. If unavailable, use your phone's built-in screen recorder.</p>
 <script>
 const scenes=[
 ["उस रात 12 बजे…","मेरे फोन पर एक मैसेज आया।","Unknown number"],
 ["मैसेज में लिखा था…","“पीछे मत देखना।”","Don't turn around."],
 ["मैंने सोचा कोई मज़ाक है…","तभी दूसरा मैसेज आया।","I can see you."],
 ["मेरे हाथ काँपने लगे…","क्योंकि भेजने वाला नंबर…","Unknown"],
-["मेरा अपना नंबर था।","और तभी…",""],
+["मेरा अपना नंबर था।","और तभी…","My own number"],
 ["फोन पर आखिरी मैसेज चमका…","“अब ऊपर देखो।”","LOOK UP."],
 ["मैंने स्क्रीन बंद कर दी…","लेकिन मैसेज फिर भी आया।","I'm inside."]
 ];
-let i=0,timer=null;
-const title=document.getElementById('title'),sub=document.getElementById('sub'),msg=document.getElementById('msg'),play=document.getElementById('play');
-function show(){title.textContent=scenes[i][0];sub.textContent=scenes[i][1];msg.textContent=scenes[i][2]||"…"}
-function stop(){if(timer)clearInterval(timer);timer=null;play.textContent="▶ Play animation"}
-function start(){stop();if(i>=scenes.length)i=0;show();play.textContent="Ⅱ Pause";timer=setInterval(()=>{i++;if(i>=scenes.length){stop();i=scenes.length-1;return}show()},4200)}
+let i=0,timer=null,audio=null,osc=null,gain=null,soundOn=true,recorder=null,chunks=[];
+const stage=document.getElementById('stage'),title=document.getElementById('title'),sub=document.getElementById('sub'),msg=document.getElementById('msg'),play=document.getElementById('play'),status=document.getElementById('status');
+function show(){title.textContent=scenes[i][0];sub.textContent=scenes[i][1];msg.textContent=scenes[i][2];title.style.animation='none';void title.offsetWidth;title.style.animation='captionIn .45s both';if(i===5)stage.classList.add('lightning');else stage.classList.remove('lightning');status.textContent='Scene '+(i+1)+' / '+scenes.length}
+function soundStart(){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();if(!osc){osc=audio.createOscillator();gain=audio.createGain();osc.type='sine';osc.frequency.value=54;gain.gain.value=.018;osc.connect(gain).connect(audio.destination);osc.start()}}catch(e){}}
+function soundStop(){if(gain)gain.gain.setTargetAtTime(0,audio.currentTime,.15)}
+function stop(){if(timer)clearInterval(timer);timer=null;stage.classList.remove('playing');play.textContent='▶ Play story';soundStop()}
+function start(){stop();if(i>=scenes.length)i=0;show();stage.classList.add('playing');play.textContent='Ⅱ Pause';soundStart();timer=setInterval(()=>{i++;if(i>=scenes.length){i=scenes.length-1;show();stop();status.textContent='Story complete · Restart to play again';return}show()},4200)}
 play.onclick=()=>timer?stop():start();
-document.getElementById('restart').onclick=()=>{stop();i=0;show();start()};
-document.getElementById('full').onclick=()=>{const el=document.getElementById('stage');if(el.requestFullscreen)el.requestFullscreen()};
+document.getElementById('restart').onclick=()=>{stop();i=0;start()};
+document.getElementById('full').onclick=()=>{if(stage.requestFullscreen)stage.requestFullscreen();else status.textContent='Fullscreen is not supported in this browser'};
+document.getElementById('sound').onclick=()=>{soundOn=!soundOn;document.getElementById('sound').textContent=soundOn?'🔊 Sound on':'🔇 Sound off';if(soundOn)soundStart();else soundStop()};
+document.getElementById('record').onclick=async()=>{
+ if(recorder&&recorder.state==='recording'){recorder.stop();document.getElementById('record').textContent='● Record';return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder){status.textContent='Screen recording not supported here. Use your phone screen recorder.';return}
+ try{const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='anime-mystery-reel.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(t=>t.stop());status.textContent='Recording saved · anime-mystery-reel.webm'};recorder.start();document.getElementById('record').textContent='■ Stop recording';status.textContent='Recording screen · press Stop recording when finished';}catch(e){status.textContent='Recording cancelled or blocked. Try your phone screen recorder.'}
+};
 show();
 </script>
-</body></html>
+</body>
+</html>
